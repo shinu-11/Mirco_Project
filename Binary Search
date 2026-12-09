@@ -1,0 +1,80 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+# Insert a node into BST
+def insert(root, value):
+    if root is None:
+        return Node(value)
+
+    if value < root.data:
+        root.left = insert(root.left, value)
+    elif value > root.data:
+        root.right = insert(root.right, value)
+
+    return root
+
+
+# Find inorder successor
+def inorder_successor(root):
+    current = root
+    while current.left is not None:
+        current = current.left
+    return current
+
+
+# Delete a node from BST
+def delete(root, x):
+    if root is None:
+        return root
+
+    if x < root.data:
+        root.left = delete(root.left, x)
+
+    elif x > root.data:
+        root.right = delete(root.right, x)
+
+    else:
+        # Case 1: No left child
+        if root.left is None:
+            return root.right
+
+        # Case 2: No right child
+        elif root.right is None:
+            return root.left
+
+        # Case 3: Two children
+        successor = inorder_successor(root.right)
+        root.data = successor.data
+        root.right = delete(root.right, successor.data)
+
+    return root
+
+
+# Inorder traversal
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+
+# Main program
+root = None
+
+values = [50, 30, 70, 20, 40, 60, 80]
+
+for value in values:
+    root = insert(root, value)
+
+print("Before deletion:")
+inorder(root)
+
+x = 30
+root = delete(root, x)
+
+print("\nAfter deletion:")
+inorder(root)
